@@ -1,0 +1,468 @@
+/* static/style.css */
+
+/* General Body and Container Styling */
+body {
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif; /* Modern, clean font stack */
+    background-color: #f9fafb; /* Very light grey background */
+    margin: 0;
+    padding: 30px;
+    color: #374151; /* Darker grey for body text for readability */
+    line-height: 1.6;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 900px; /* Slightly narrower container for focus */
+    width: 100%;
+    margin: 20px auto;
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 16px; /* More pronounced rounded corners */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); /* Softer, wider shadow */
+    box-sizing: border-box;
+}
+
+/* Headings */
+h1, h2 {
+    color: #1f2937; /* Even darker, almost black for headings */
+    text-align: center;
+    margin-bottom: 25px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+h1 {
+    font-size: 2.8em; /* Larger, more impactful main title */
+    color: #4c51bf; /* A deep, professional violet/blue */
+    margin-bottom: 20px;
+    line-height: 1.1;
+}
+
+h2 {
+    font-size: 2em;
+    border-bottom: none; /* Remove bottom border */
+    padding-bottom: 0;
+    margin-top: 35px;
+    position: relative; /* For pseudo-element underline */
+    display: inline-block; /* To make pseudo-element width fit content */
+}
+
+h2::after {
+    content: '';
+    display: block;
+    width: 60px; /* Short, subtle underline */
+    height: 3px;
+    background-color: #4c51bf; /* Match h1 color */
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+
+/* Section Styling */
+.form-section, .book-list-section {
+    background-color: #fcfdfe;
+    padding: 30px;
+    border-radius: 12px; /* Consistent rounding */
+    margin-bottom: 30px;
+    border: 1px solid #e5e7eb; /* Very subtle, light border */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04); /* Lighter shadow */
+}
+
+/* Form Elements */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px; /* More vertical space in forms */
+}
+
+form label {
+    font-weight: 600;
+    color: #4b5563; /* Slightly lighter than body text */
+    margin-bottom: 4px;
+    display: block;
+}
+
+form input[type="text"],
+form input[type="number"],
+form select {
+    padding: 14px 18px; /* More padding */
+    border: 1px solid #d1d5db; /* Softer border */
+    border-radius: 8px; /* More rounded inputs */
+    font-size: 1.05em; /* Slightly larger text in inputs */
+    width: 100%;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    background-color: #f9fafb; /* Light background for inputs */
+}
+
+form input[type="text"]:focus,
+form input[type="number"]:focus,
+form select:focus {
+    border-color: #4c51bf; /* Focus color matching brand */
+    box-shadow: 0 0 0 4px rgba(76, 81, 191, 0.15); /* Softer, wider glow */
+    outline: none;
+}
+
+/* Buttons General Styling */
+.button, form button {
+    display: inline-block;
+    padding: 13px 28px; /* Generous padding */
+    border: none;
+    border-radius: 8px; /* Consistent rounding */
+    cursor: pointer;
+    font-size: 1.05em;
+    font-weight: 600;
+    text-decoration: none;
+    color: white;
+    text-align: center;
+    transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+    white-space: nowrap; /* Prevent button text from wrapping */
+}
+
+.button:hover, form button:hover {
+    transform: translateY(-1px); /* Gentle lift */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15); /* Slightly deeper shadow */
+}
+.button:active, form button:active {
+    transform: translateY(0); /* Press effect */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+
+/* Specific Button Colors */
+form button {
+    background-color: #4c51bf; /* Primary brand color for form submission */
+}
+form button:hover {
+    background-color: #3e44a9;
+}
+
+.action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px; /* Consistent gap */
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.button.add-new {
+    background-color: #10b981; /* Vibrant green for add */
+}
+.button.add-new:hover {
+    background-color: #0c9c6f;
+}
+
+.button.view-all, .button.back-button, .button.back-to-home {
+    background-color: #6b7280; /* Neutral grey for navigation */
+}
+.button.view-all:hover, .button.back-button:hover, .button.back-to-home:hover {
+    background-color: #4b5563;
+}
+
+.button.toggle-status.borrow {
+    background-color: #f59e0b; /* Warm orange for borrow */
+    color: #fff;
+}
+.button.toggle-status.borrow:hover {
+    background-color: #d97706;
+}
+
+.button.toggle-status.return {
+    background-color: #3b82f6; /* Clear blue for return */
+}
+.button.toggle-status.return:hover {
+    background-color: #2563eb;
+}
+
+.button.edit {
+    background-color: #4c51bf; /* Primary brand color for edit */
+}
+.button.edit:hover {
+    background-color: #3e44a9;
+}
+
+.button.delete {
+    background-color: #ef4444; /* Strong red for delete */
+}
+.button.delete:hover {
+    background-color: #dc2626;
+}
+
+/* Search Section Specific */
+.search-buttons {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.search-section form button,
+.search-section form .button {
+    flex-grow: 1;
+    padding: 13px 20px;
+}
+
+.button.reset-button {
+    background-color: #4c51bf; /* Primary brand color for reset as well */
+}
+.button.reset-button:hover {
+    background-color: #3e44a9;
+}
+
+/* Messages for index.html */
+.initial-message, .no-results-message {
+    text-align: center;
+    font-size: 1.1em;
+    color: #6b7280; /* Soft grey text */
+    padding: 30px 20px; /* Generous padding */
+    background-color: #f3f4f6; /* Slightly darker background */
+    border-radius: 10px;
+    margin-top: 25px; /* Space from section above */
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.05); /* Subtle inner shadow */
+}
+
+/* Flash Messages */
+.flashes {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 30px;
+}
+
+.flashes li {
+    padding: 18px 25px; /* More padding */
+    margin-bottom: 12px;
+    border-radius: 10px; /* Consistent rounding */
+    font-weight: 600;
+    border-left: 8px solid; /* Thicker border */
+    opacity: 0.98;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.flashes .success {
+    background-color: #d1fae5; /* Very light green */
+    color: #065f46; /* Dark green text */
+    border-color: #10b981;
+}
+
+.flashes .error {
+    background-color: #fee2e2; /* Very light red */
+    color: #991b1b; /* Dark red text */
+    border-color: #ef4444;
+}
+
+.flashes .warning {
+    background-color: #fffbeb; /* Very light yellow */
+    color: #92400e; /* Dark yellow text */
+    border-color: #f59e0b;
+}
+
+.flashes .info {
+    background-color: #dbeafe; /* Very light blue */
+    color: #1e40af; /* Dark blue text */
+    border-color: #3b82f6;
+}
+
+/* Book List Display */
+.book-list-section {
+    margin-top: 40px;
+}
+
+.book-list {
+    list-style: none;
+    padding: 0;
+}
+
+.book-item {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px; /* More padding */
+    margin-bottom: 18px;
+    border-radius: 12px; /* Consistent rounding */
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06); /* Deeper, softer shadow */
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.book-item:hover {
+    transform: translateY(-3px); /* Gentle lift */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.book-item.available {
+    background-color: #ecfdf5; /* Light green for available */
+    border-left: 8px solid #10b981; /* Prominent green border */
+}
+
+.book-item.borrowed {
+    background-color: #fef2f2; /* Light red for borrowed */
+    border-left: 8px solid #ef4444; /* Prominent red border */
+}
+
+.book-info {
+    flex-grow: 1;
+    flex-basis: 50%; /* Adjust basis */
+    margin-right: 25px;
+}
+
+.book-info strong {
+    font-size: 1.4em;
+    color: #1f2937; /* Darker title */
+    display: block;
+    margin-bottom: 6px;
+    line-height: 1.2;
+}
+
+.book-info span {
+    color: #6b7280; /* Softer grey for author/year */
+    font-size: 0.95em;
+}
+
+.book-status {
+    margin-left: 30px;
+    min-width: 130px; /* Wider status badge */
+    text-align: center;
+    padding: 10px 18px; /* More padding */
+    border-radius: 24px; /* More pill-like */
+    font-weight: 700;
+    flex-shrink: 0;
+    font-size: 0.9em; /* Slightly smaller text in badge */
+}
+
+.book-item.available .book-status {
+    background-color: #d1fae5;
+    color: #065f46;
+}
+
+.book-item.borrowed .book-status {
+    background-color: #fee2f2;
+    color: #991b1b;
+}
+
+.book-actions {
+    display: flex;
+    gap: 10px;
+    margin-left: 25px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+
+    .container {
+        padding: 25px;
+        margin: 10px auto;
+    }
+
+    h1 {
+        font-size: 2.2em;
+    }
+
+    h2 {
+        font-size: 1.7em;
+    }
+
+    h2::after {
+        width: 40px;
+        height: 2px;
+    }
+
+    .form-section, .book-list-section {
+        padding: 20px;
+    }
+
+    form input[type="text"],
+    form input[type="number"],
+    form select {
+        padding: 12px;
+        font-size: 0.95em;
+    }
+
+    .button, form button {
+        padding: 10px 15px;
+        font-size: 0.95em;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .action-buttons .button {
+        width: 100%;
+    }
+
+    .search-buttons {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .search-section form button,
+    .search-section form .button {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .book-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px; /* More gap for stacked items */
+        padding: 18px;
+    }
+
+    .book-info, .book-status, .book-actions {
+        margin-left: 0;
+        width: 100%;
+        text-align: left;
+    }
+
+    .book-status {
+        margin-top: 8px;
+        min-width: unset;
+        text-align: left;
+    }
+
+    .book-actions {
+        justify-content: flex-start;
+        gap: 8px;
+    }
+
+    .initial-message, .no-results-message {
+        padding: 20px;
+        font-size: 1em;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    .container {
+        padding: 15px;
+    }
+    h1 {
+        font-size: 2em;
+    }
+    h2 {
+        font-size: 1.5em;
+    }
+    .flashes li {
+        padding: 12px 18px;
+        font-size: 0.9em;
+    }
+    .book-item {
+        padding: 15px;
+    }
+    .book-info strong {
+        font-size: 1.25em;
+    }
+    .book-info span {
+        font-size: 0.85em;
+    }
+}

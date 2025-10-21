@@ -1,0 +1,32 @@
+# Git ignore file
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment variables
+.env
+venv/
+library_env/
+.env.bak
+
+# Flask & instance data
+instance/
+*.db
+*.sqlite3
+
+# IDE settings
+.vscode/
+.idea/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Cache
+*.cache/
+.cache/
